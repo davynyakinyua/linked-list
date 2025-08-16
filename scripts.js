@@ -32,11 +32,11 @@ class LinkedList {
 
         // if the list is not empty
         // traverse to the last node
-        while(current.next){
-            current = current.next;
+        while(current.nextNode){
+            current = current.nextNode;
         }
 
-        current.next = newNode;
+        current.nextNode = newNode;
 
     }
 
@@ -54,29 +54,74 @@ class LinkedList {
         }
 
         // if the list is not empty
-        newNode.next = this.head;
+        newNode.nextNode = this.head;
         this.head = newNode;
 
     }
 
+    // represents your LinkedList objects as strings,
+    toString (){
+        // if empty
+        if(!this.head) return;
+
+        let current = this.head;
+        let values = [];
+
+        while(current){
+            values.push(current.value);
+            current = current.nextNode;
+        }
+
+        return values.join(' -> ');
+    }
+
     // returns the total number of nodes in the list
     size (){
+        // if empty
+        if(!this.head){
+            console.log('lis is empty');
+            return;
+        }
 
+        let current = this.head;
+        let values = [];
+
+        while(current){
+            values.push(current.value);
+            current = current.nextNode;
+        }
+        
+        return values.length;
     }
 
     // returns the first node in the list
-    head (){
+    headNode (){
+        const current = this.head;
+        return current.value;
 
     }
 
     // returns the last node in the list
-    tail (){
+    tailNode (){
 
+        // if empty
+        if(!this.head){
+            console.log('list is empty');
+            return;
+        }
+
+        let current = this.head;
+
+        while(current.nextNode){
+            current = current.nextNode;
+        }
+
+        return current.value;
     }
 
     // returns the node at the given index
     at (index){
-
+        console.log(index);
     }
 
     // removes the last element from the list
@@ -94,8 +139,16 @@ class LinkedList {
 
     }
 
-    // represents your LinkedList objects as strings,
-    toString (){
-        
-    }
+   
 }
+
+const myList = new LinkedList();
+
+myList.append(1);
+myList.append(2);
+myList.append(3);
+
+console.log(myList.toString());
+console.log(myList.size());
+console.log(myList.headNode());
+console.log(myList.tailNode());
