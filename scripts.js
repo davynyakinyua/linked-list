@@ -18,6 +18,25 @@ class LinkedList {
     
     // adds a new node containing value to the end of the list
     append(value){
+        let newNode = new Node();
+
+        newNode.value = value;
+
+        // if the list is empty
+        if(!this.head){
+            this.head = newNode;
+            return;
+        }
+
+        let current = this.head;
+
+        // if the list is not empty
+        // traverse to the last node
+        while(current.next){
+            current = current.next;
+        }
+
+        current.next = newNode;
 
     }
 
