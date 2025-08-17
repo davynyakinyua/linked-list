@@ -10,7 +10,7 @@ class Node {
 
 
 // class for the linked list
-class LinkedList {
+export class LinkedList {
     constructor(){
         this.head = null;
         this.tail = null;
@@ -28,8 +28,6 @@ class LinkedList {
             this.tail = newNode;
             return;
         }
-
-        let current = this.head;
 
         // if the list is not empty
         this.tail.nextNode = newNode;
@@ -230,19 +228,4 @@ class LinkedList {
    
 }
 
-const myList = new LinkedList();
 
-myList.append(1);
-myList.append(2);
-myList.append(3);
-myList.prepend(0);
-
-console.log(myList.toString());
-console.log(myList.size());
-console.log(myList.headNode());
-console.log(myList.tailNode());
-console.log(myList.at(2));
-console.log(myList.contains(1));
-console.log(myList.find(3));
-console.log(myList.removeAt(2));
-console.log(myList.toString());
