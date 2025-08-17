@@ -32,7 +32,7 @@ class LinkedList {
         let current = this.head;
 
         // if the list is not empty
-        this.tail.nextnode = newNode;
+        this.tail.nextNode = newNode;
         this.tail = newNode;
 
     }
@@ -57,22 +57,6 @@ class LinkedList {
 
     }
 
-    // represents your LinkedList objects as strings,
-    toString (){
-        // if empty
-        if(!this.head) return;
-
-        let current = this.head;
-        let values = [];
-        
-        // traversing through the list
-        while(current){
-            values.push(current.value);
-            current = current.nextNode;
-        }
-
-        return values.join(' -> ');
-    }
 
     // returns the total number of nodes in the list
     size (){
@@ -104,24 +88,145 @@ class LinkedList {
 
     // returns the node at the given index
     at (index){
-        console.log(index);
+
+        // if index is less than 0
+        if(index < 0) return null;
+
+        // if index is valid
+        let count = 0;
+        let current = this.head;
+
+        // traverse the list
+        while(current){
+            if(count === index){
+                return current.value;
+            }
+            count++;
+            current = current.nextNode;
+        }
+
+        //if index is out of bound
+        return null;
+
     }
 
     // removes the last element from the list
     pop (){
+        // if the list is empty
+        if(!this.head) return null;
+
+        // if the list has one item
+        if(this.head === this.tail){
+            const value = this.head.value;
+            this.head = null;
+            this.tail = null;
+
+            return value;
+        }
+
+        //  traverse to the second last node
+        let current = this.head;
+        // current.nextNode is truthy and is not the last item this.tail
+        while(current.nextNode && current.nextNode !== this.tail){
+            // current is now the second last node
+            current = current.nextNode
+        }
+
+        // remove the last node
+        const value = this.tail.value;
+        current.nextNode = null;
+        this.tail = current;
+
+        return value;
 
     }
 
     // returns true if the passed in value is in the list and otherwise returns false.
     contains(value){
+        let current = this.head;
 
+        // traverse
+        while(current){
+            if(current.value === value){
+                return true;
+            }
+            current = current.nextNode;
+        }
+
+        return false;
     }
 
     // returns the index of the node containing value, or null if not
     find (value){
+        let current = this.head;
+        let index = 0;
 
+        // traverse
+        while(current){
+            if(current.value === value){
+                return index;
+            }
+            index++;
+            current = current.nextNode;
+        }
+
+        // if no result found
+        return null;
     }
 
+
+    removeAt (index){
+        // if index is less than zero or list is empty
+        if(index < 0 || !this.head){
+            return null;
+        }
+
+        // if index is zero
+        if(index === 0){
+            return this.pop();
+        }
+
+        // if list has more items
+        let current = this.head;
+        let count = 0;
+
+        // traverse 
+        while(current && count < index -1){
+            current = current.nextNode;
+            count++;
+        }
+
+        // check for out of bounds
+        if(!current || !current.nextNode) return null;
+
+        // remove node at the specified index
+        const  value = current.nextNode.value;
+        current.nextNode = current.nextNode.nextNode;
+
+        // update tail if necessary
+        if(!current.nextNode){
+            this.tail = current;
+        }
+        console.log(value);
+        return value;
+    }
+
+      // represents your LinkedList objects as strings,
+    toString (){
+        // if empty
+        if(!this.head) return '';
+
+        let current = this.head;
+        let values = [];
+        
+        // traversing through the list
+        while(current){
+            values.push(current.value);
+            current = current.nextNode;
+        }
+
+        return values.join(' -> ');
+    }
    
 }
 
@@ -136,3 +241,8 @@ console.log(myList.toString());
 console.log(myList.size());
 console.log(myList.headNode());
 console.log(myList.tailNode());
+console.log(myList.at(2));
+console.log(myList.contains(1));
+console.log(myList.find(3));
+console.log(myList.removeAt(2));
+console.log(myList.toString());
