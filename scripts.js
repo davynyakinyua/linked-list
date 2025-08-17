@@ -25,18 +25,15 @@ class LinkedList {
         // if the list is empty
         if(!this.head){
             this.head = newNode;
+            this.tail = newNode;
             return;
         }
 
         let current = this.head;
 
         // if the list is not empty
-        // traverse to the last node
-        while(current.nextNode){
-            current = current.nextNode;
-        }
-
-        current.nextNode = newNode;
+        this.tail.nextnode = newNode;
+        this.tail = newNode;
 
     }
 
@@ -50,6 +47,7 @@ class LinkedList {
         // if the list is empty
         if(!this.head){
             this.head = newNode;
+            this.tail = newNode;
             return
         }
 
@@ -66,7 +64,8 @@ class LinkedList {
 
         let current = this.head;
         let values = [];
-
+        
+        // traversing through the list
         while(current){
             values.push(current.value);
             current = current.nextNode;
@@ -77,46 +76,30 @@ class LinkedList {
 
     // returns the total number of nodes in the list
     size (){
-        // if empty
-        if(!this.head){
-            console.log('lis is empty');
-            return;
-        }
+        // store number of list items
+        let count = 0;
 
         let current = this.head;
-        let values = [];
 
+        // traverse throught the list
         while(current){
-            values.push(current.value);
+            count ++;
             current = current.nextNode;
         }
-        
-        return values.length;
+
+        return count;
+
     }
 
     // returns the first node in the list
     headNode (){
-        const current = this.head;
-        return current.value;
+        return this.head ? this.head.value : null;
 
     }
 
     // returns the last node in the list
     tailNode (){
-
-        // if empty
-        if(!this.head){
-            console.log('list is empty');
-            return;
-        }
-
-        let current = this.head;
-
-        while(current.nextNode){
-            current = current.nextNode;
-        }
-
-        return current.value;
+        return this.tail ? this.tail.value : null;
     }
 
     // returns the node at the given index
@@ -147,6 +130,7 @@ const myList = new LinkedList();
 myList.append(1);
 myList.append(2);
 myList.append(3);
+myList.prepend(0);
 
 console.log(myList.toString());
 console.log(myList.size());
